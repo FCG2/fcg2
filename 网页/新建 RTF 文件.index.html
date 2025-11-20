@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李泽瑜 | Li Zeyu</title>
+    <style>
+        /* 全局重置，防止白边和默认白色背景 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* 强制深色背景，修复白底白字问题 */
+            background-color: #050614; 
+            background-image: radial-gradient(circle at 50% 0%, #1f2147 0%, #050614 80%);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* 模拟星空背景粒子 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* 主容器卡片 */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); /* 毛玻璃效果 */
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            border-color: #685cff; /* Cosmos 紫色高亮 */
+        }
+
+        /* 头像区域 */
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px auto;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #685cff, #00b0ff); /* 渐变边框 */
+            box-shadow: 0 0 20px rgba(104, 92, 255, 0.4);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #1a1a1a; /* 图片加载失败时的底色 */
+            border: 4px solid #050614;
+        }
+
+        /* 文字排版 */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #a0a0ff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        /* 信息列表 */
+        .info-box {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .label {
+            color: #888;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* QQ 按钮 */
+        .btn-qq {
+            display: inline-block;
+            background: linear-gradient(90deg, #685cff, #4b3fdd);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(104, 92, 255, 0.3);
+        }
+
+        .btn-qq:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(104, 92, 255, 0.5);
+            filter: brightness(1.2);
+        }
+
+        /* 页脚 */
+        footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景星空 -->
+    <div class="stars"></div>
+
+    <!-- 个人资料卡片 -->
+    <div class="profile-card">
+        
+        <!-- 头像部分 -->
+        <div class="avatar-container">
+            <!-- 请将下方的 src 替换为你本地图片的名称，例如 "me.jpg" -->
+            <!-- 这里暂时使用了一个占位图，样式符合你的描述 -->
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=LiZeyu&clothing=blazerAndShirt&clothingColor=e6e6e6&top=hat&topColor=592808&accessories=mask&accessoriesColor=3c4f5c" alt="李泽瑜头像" class="avatar">
+        </div>
+
+        <h1>李泽瑜</h1>
+        <div class="subtitle">Explorer / 2005 / Gen Z</div>
+
+        <!-- 个人信息 -->
+        <div class="info-box">
+            <div class="info-item">
+                <span class="label">出生日期</span>
+                <span class="value">2005年 10月 15日</span>
+            </div>
+            <div class="info-item">
+                <span class="label">星座</span>
+                <span class="value">天秤座 (Libra)</span>
+            </div>
+            <div class="info-item">
+                <span class="label">风格</span>
+                <span class="value">Cosmos / Minimalist</span>
+            </div>
+        </div>
+
+        <!-- 联系方式 -->
+        <a href="tencent://message/?uin=3271840019&Site=&Menu=yes" class="btn-qq">
+            QQ: 3271840019
+        </a>
+
+    </div>
+
+    <footer>
+        &copy; 2024 Li Zeyu. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
